@@ -14,6 +14,8 @@ services:
       working_dir: /var/www/app/
       volumes:
           - ".:/var/www/app/"
+          - "./storage:/var/www/app/storage:rw"
+          - "./bootstrap/cache:/var/www/app/bootstrap/cache:rw"
       networks:
           - local
       depends_on:
@@ -48,9 +50,10 @@ services:
         PHP_SHORT_OPEN_TAG: "On"
         PHP_DISPLAY_ERRORS: "On"
         PHP_DISPLAY_STARTUP_ERRORS: "On"
-
       volumes:
           - ".:/var/www/app/"
+          - "./storage:/var/www/app/storage:rw"
+          - "./bootstrap/cache:/var/www/app/bootstrap/cache:rw"
       networks:
           - local
 
@@ -76,6 +79,8 @@ services:
         - "8090:8090"
       volumes:
         - ".:/var/www/app/"
+        - "./storage:/var/www/app/storage:rw"
+        - "./bootstrap/cache:/var/www/app/bootstrap/cache:rw"
       networks:
         - local
 
@@ -99,6 +104,10 @@ services:
       command: php artisan queue:work --sleep=3 --tries=3 --timeout=60
       volumes:
         - ".:/var/www/app/"
+        - "./storage:/var/www/app/storage:rw"
+        - "./bootstrap/cache:/var/www/app/bootstrap/cache:rw"
+      networks:
+        - local
 
     scheduler:
       env_file:
@@ -120,10 +129,14 @@ services:
       command: php artisan schedule:work
       volumes:
         - ".:/var/www/app/"
+        - "./storage:/var/www/app/storage:rw"
+        - "./bootstrap/cache:/var/www/app/bootstrap/cache:rw"
       depends_on:
         - php
         - postgres
         - redis
+      networks:
+        - local
 
     postgres:
       env_file:
@@ -138,6 +151,7 @@ services:
           - "laraveldbdata:/var/lib/postgresql/data"
       networks:
           - local
+
     adminer:
       image: adminer:4.8.1
       restart: always
