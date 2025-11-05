@@ -32,7 +32,7 @@
                     </td>
                     <td class="px-6 py-4">
                         <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">
-                            {{ $task->project->name }}
+                            {{ $task->project->name ?? 'Без проєкту' }}
                         </span>
                     </td>
                     <td class="px-6 py-4">
