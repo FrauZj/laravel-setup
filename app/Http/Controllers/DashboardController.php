@@ -19,7 +19,6 @@ class DashboardController extends Controller
                 'recent_tasks' => Task::with(['project', 'assignee'])->latest()->take(5)->get(),
             ];
         } catch (\Exception $e) {
-            // Якщо таблиці ще не створені
             $stats = [
                 'users_count' => 0,
                 'projects_count' => 0,

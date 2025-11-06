@@ -61,4 +61,16 @@ class User extends Authenticatable
     {
         return $this->hasMany(Comment::class, 'author_id');
     }
+
+    // Перевірка прав доступу
+    public function isProjectMember($projectId): bool
+    {
+        return $this->projects()->where('project_id', $projectId)->exists() ||
+               $this->ownedProjects()->where('id', $projectId)->exists();
+    }
+
+    public function isProjectOwner($projectId): bool
+    {
+        return $this->ownedProjects()->where('id', $projectId)->exists();
+    }
 }

@@ -24,22 +24,25 @@ class Task extends Model
         'due_date' => 'datetime',
     ];
 
-    // зв'язки
+    // Проект задачі
     public function project()
     {
         return $this->belongsTo(Project::class);
     }
 
+    // Автор задачі
     public function author()
     {
         return $this->belongsTo(User::class, 'author_id');
     }
 
+    // Виконавець задачі
     public function assignee()
     {
         return $this->belongsTo(User::class, 'assignee_id');
     }
 
+    // Коментарі до задачі
     public function comments()
     {
         return $this->hasMany(Comment::class);

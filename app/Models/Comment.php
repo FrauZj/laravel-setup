@@ -15,12 +15,13 @@ class Comment extends Model
         'body',
     ];
 
-    // Зв'язки
+    // Задача коментаря
     public function task()
     {
         return $this->belongsTo(Task::class);
     }
 
+    // Автор коментаря
     public function author()
     {
         return $this->belongsTo(User::class, 'author_id');

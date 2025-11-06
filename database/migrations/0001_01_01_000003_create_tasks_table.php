@@ -15,10 +15,14 @@ return new class extends Migration
             $table->unsignedBigInteger('assignee_id')->nullable();
             $table->string('title');
             $table->text('description')->nullable();
-            $table->string('status')->default('todo');
-            $table->string('priority')->default('medium');
+            $table->enum('status', ['todo', 'in_progress', 'review', 'done'])->default('todo');
+            $table->enum('priority', ['low', 'medium', 'high', 'urgent'])->default('medium');
             $table->timestamp('due_date')->nullable();
             $table->timestamps();
+
+            $table->foreign('project_id')->references('id')->on('projects')->onDelete('cascade');
+            $table->foreign('author_id')->references('id')->on('users')->onDelete('cascade');
+            $table->foreign('assignee_id')->references('id')->on('users')->onDelete('set null');
         });
     }
 
