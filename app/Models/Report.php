@@ -14,6 +14,7 @@ class Report extends Model
         'period_end',
         'payload',
         'path',
+        'file_path',
     ];
 
     protected $casts = [

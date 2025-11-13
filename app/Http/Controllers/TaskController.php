@@ -6,6 +6,7 @@ use App\Http\Requests\StoreTaskRequest;
 use App\Models\Project;
 use App\Models\Task;
 use Illuminate\Http\Request;
+use App\Events\TaskCreated;
 
 class TaskController extends Controller
 {
@@ -45,7 +46,7 @@ class TaskController extends Controller
         return response()->json($tasks);
     }
 
-    public function store(StoreTaskRequest $request, Project $project)
+        public function store(StoreTaskRequest $request, Project $project)
     {
         $user = $request->user();
 
@@ -65,6 +66,9 @@ class TaskController extends Controller
         ]);
 
         $task->load('project', 'author', 'assignee');
+
+        // Виклик події створення задачі
+        TaskCreated::dispatch($task);
 
         return response()->json($task, 201);
     }

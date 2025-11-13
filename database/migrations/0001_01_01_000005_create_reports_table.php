@@ -13,7 +13,7 @@ return new class extends Migration
             $table->timestamp('period_start');
             $table->timestamp('period_end');
             $table->json('payload')->nullable();
-            $table->string('path')->nullable();
+            $table->string('file_path')->nullable();
             $table->timestamps();
         });
     }
