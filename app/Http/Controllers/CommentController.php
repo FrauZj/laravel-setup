@@ -6,7 +6,7 @@ use App\Http\Requests\StoreCommentRequest;
 use App\Models\Comment;
 use App\Models\Task;
 use Illuminate\Http\Request;
-
+use App\Events\CommentCreated;
 
 class CommentController extends Controller
 {
@@ -28,7 +28,7 @@ class CommentController extends Controller
         return response()->json($comments);
     }
 
-    public function store(StoreCommentRequest $request, Task $task)
+          public function store(StoreCommentRequest $request, Task $task)
     {
         $user = $request->user();
 
@@ -42,11 +42,12 @@ class CommentController extends Controller
             'body' => $request->body,
         ]);
 
-        $comment->load('author');
+        $comment->load(['author', 'task.project']);
+
+        CommentCreated::dispatch($comment);
 
         return response()->json($comment, 201);
     }
-
     public function destroy(Request $request, Comment $comment)
     {
         $user = $request->user();

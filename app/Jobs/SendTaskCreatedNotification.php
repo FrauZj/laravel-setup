@@ -15,13 +15,14 @@ class SendTaskCreatedNotification implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
-    public function __construct(public Task $task)
+    public function __construct(public Task $task) // Додаємо public
     {
     }
 
     public function handle(): void
     {
-        // Логування події
+        $this->task->load(['project', 'author', 'assignee']);
+
         Log::info("Task created notification", [
             'task_id' => $this->task->id,
             'task_title' => $this->task->title,

@@ -46,7 +46,7 @@ class TaskController extends Controller
         return response()->json($tasks);
     }
 
-        public function store(StoreTaskRequest $request, Project $project)
+           public function store(StoreTaskRequest $request, Project $project)
     {
         $user = $request->user();
 
@@ -65,9 +65,8 @@ class TaskController extends Controller
             'due_date' => $request->due_date,
         ]);
 
-        $task->load('project', 'author', 'assignee');
+        $task->load(['project', 'author', 'assignee']);
 
-        // Виклик події створення задачі
         TaskCreated::dispatch($task);
 
         return response()->json($task, 201);
